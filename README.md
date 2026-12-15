@@ -2,6 +2,8 @@
 
 Offline-first adaptive study planner and mastery tracking system. Alpine converts curriculum prerequisite graphs, weekly student availability, exam deadlines (UT1, UT2, End-Semester), and self-reported confidence ratings into a constraint-optimized, dynamically re-scheduled study plan.
 
+> Note: This is an educational project built for academic coursework and demonstration purposes.
+
 ---
 
 ## Architecture
@@ -142,33 +144,6 @@ The engine has no database or HTTP dependencies and communicates strictly throug
 
 ---
 
-## REST API (`backend/app/api/v1/`)
-
-Active student context is resolved via the `X-Student-Id` request header (no JWT/cloud auth required).
-
-| Group | Method & Endpoint | Description |
-|---|---|---|
-| Health | `GET /`, `GET /health` | Service and SQLite status check |
-| Profiles | `GET /api/v1/profiles`, `POST /api/v1/profiles`, `DELETE /api/v1/profiles/{profile_id}` | List, create, and delete student profiles (also mounted at `/profiles`) |
-| Students | `GET /api/v1/students`, `POST /api/v1/students`, `DELETE /api/v1/students/{student_id}` | Profile switcher CRUD endpoints |
-| Student | `POST /api/v1/student/onboard`, `GET /api/v1/student/profile`, `PUT /api/v1/availability` | Onboarding, profile retrieval, and weekly availability updates |
-| Curriculum | `GET /api/v1/curriculum/subjects`, `GET /api/v1/curriculum/tree` | Grouped subjects and full hierarchical curriculum tree |
-| Schedule | `GET /api/v1/schedule`, `GET /api/v1/schedule/today`, `POST /api/v1/schedule/check-in`, `GET /api/v1/student/progress` | Full calendar, daily focus queue, confidence check-in + adaptive replan, and mastery progress |
-| DevTools | `GET /api/v1/dev/status`, `POST /api/v1/dev/time-travel`, `POST /api/v1/dev/skip-days`, `POST /api/v1/dev/simulate-slacking`, `POST /api/v1/dev/reset-semester`, `POST /api/v1/dev/restore-real-clock` | Simulated clock controls (`.simulated_clock`) for testing decay and rescheduling |
-
----
-
-## Frontend (`frontend/`)
-
-| Route | Component | Function |
-|---|---|---|
-| `/onboarding` | `Onboarding.tsx` | Multi-step setup for profile creation, elective/honors selection, weekly availability, and initial confidence |
-| `/dashboard` | `Dashboard.tsx` | Daily focus queue, check-in modal, and live mastery/readiness metrics |
-| `/schedule` | `Schedule.tsx` | Full semester calendar view with planned, completed, and review sessions |
-| `/curriculum` | `Curriculum.tsx` | Subject/module/topic hierarchy with decayed retrievability indicators |
-
----
-
 ## Testing & Verification
 
 Run the engine and backend test suites from the project root:
@@ -186,3 +161,9 @@ cd frontend
 npm run lint
 npm run build
 ```
+
+---
+
+## License
+
+This project is licensed under the MIT License.
