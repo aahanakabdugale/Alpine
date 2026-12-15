@@ -2,8 +2,6 @@
 
 Offline-first adaptive study planner and mastery tracking system. Alpine converts curriculum prerequisite graphs, weekly student availability, exam deadlines (UT1, UT2, End-Semester), and self-reported confidence ratings into a constraint-optimized, dynamically re-scheduled study plan.
 
-> Note: This is an educational project built for academic coursework and demonstration purposes.
-
 ---
 
 ## Architecture
@@ -163,6 +161,10 @@ npm run build
 ```
 
 ---
+
+## Educational Purpose
+
+Alpine is developed as an educational project to demonstrate constraint-based study scheduling, spaced-repetition memory modeling, and machine learning estimation pipelines in an offline-first full-stack architecture. It is intended for academic coursework, experimentation, and learning rather than production deployment.
 
 ## License
 
